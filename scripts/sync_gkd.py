@@ -155,16 +155,24 @@ def notify_mobile(title: str, content: str):
         except Exception as e:
             print(f"[WARN] PushPlus notify failed: {e}")
 
-    # 3. WeChat ServerChan (https://sct.ftqq.com)
+    # 3. WeChat ServerChan Turbo (SCT...) & ServerChan 3 (sctp{uid}t...)
     sc_key = os.getenv("SERVERCHAN_SENDKEY", "").strip()
     if sc_key:
         try:
-            url = f"https://sctapi.ftqq.com/{sc_key}.send"
+            m3 = re.match(r"^sctp(\d+)t", sc_key)
+            if m3:
+                url = f"https://{m3.group(1)}.push.ft07.com/send/{sc_key}.send"
+                label = "Server酱³"
+            else:
+                url = f"https://sctapi.ftqq.com/{sc_key}.send"
+                label = "Server酱Turbo(微信)"
             data = urllib.parse.urlencode({"title": title, "desp": content}).encode("utf-8")
             req = urllib.request.Request(url, data=data)
             with urllib.request.urlopen(req, timeout=15) as r:
+                body = r.read().decode("utf-8", errors="ignore")[:200]
+                print(f"[NOTIFY] {label} HTTP={r.status} resp={body}")
                 if r.status == 200:
-                    sent.append("ServerChan(微信)")
+                    sent.append(label)
         except Exception as e:
             print(f"[WARN] ServerChan notify failed: {e}")
 
@@ -272,8 +280,17 @@ def main():
         f"[DONE] Published {display_name} -> id={fixed_id}, version={new_version}, changed={changed}"
     )
 
+    # Optional manual test push notification (only when manually triggered with test_notify=true)
+    if os.getenv("TEST_NOTIFY", "").strip().lower() == "true":
+        test_msg = (
+            f"测试时间：{now_bj_str()}\n"
+            f"当前启用源：{winner['label']} (上游 v{winner['upstream_version']} -> 聚合 v{new_version})\n"
+            f"规则体积：{winner['size_kb']} KB\n\n"
+            f"收到这条消息说明云端告警通道已打通！平时正常更新保持静默，仅在主源自动切换或全部源失效时推送提醒。"
+        )
+        notify_mobile("✅ GKD 自动聚合中心测试通知", test_msg)
     # Notify mobile ONLY if we had to failover to a backup source (and it's a new switch)
-    if winner["index"] > 0 and prev_source_id != winner["source_id"]:
+    elif winner["index"] > 0 and prev_source_id != winner["source_id"]:
         msg = (
             f"检测时间：{now_bj_str()}\n"
             f"主订阅源暂时失效，云端已自动无缝切换至备用源：\n"
