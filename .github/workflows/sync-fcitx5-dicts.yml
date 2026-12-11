@@ -1,0 +1,70 @@
+name: Sync Fcitx5 Hotword Dicts
+
+on:
+  schedule:
+    # Weekly Sunday 04:30 Beijing Time (UTC Saturday 20:30)
+    - cron: "30 20 * * 6"
+  workflow_dispatch:
+    inputs:
+      test_notify:
+        description: "Send a test WeChat notification with live download links"
+        type: boolean
+        default: false
+      force_upload:
+        description: "Force re-download and refresh Release assets"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync-dicts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check & download updated Fcitx5 dictionaries
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TEST_NOTIFY: ${{ github.event.inputs.test_notify || 'false' }}
+          FORCE_UPLOAD: ${{ github.event.inputs.force_upload || 'false' }}
+        run: python3 scripts/sync_fcitx5_dicts.py
+
+      - name: Publish / update GitHub Release assets (zero git binary bloat)
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view fcitx5-dicts-latest >/dev/null 2>&1; then
+            gh release upload fcitx5-dicts-latest build_dicts/*.dict --clobber
+          else
+            gh release create fcitx5-dicts-latest build_dicts/*.dict \
+              --title "Fcitx5-Android Hotword Dictionaries (Latest)" \
+              --notes "Auto-mirrored Fcitx5-Android Chinese hotword dictionaries (zhwiki, web-slang, moegirl)."
+          fi
+
+      - name: Commit updated status metadata
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/fcitx5_dicts_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(fcitx5): update hotword dicts (${{ steps.sync.outputs.updated_ids }})"
+            git push
+          fi
+
+      - name: Send WeChat notification (after Release assets are live)
+        if: steps.sync.outputs.should_notify == 'true'
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: python3 scripts/sync_fcitx5_dicts.py --send-notify
