@@ -1,0 +1,32 @@
+{
+  "fixed_id": 667001,
+  "name_prefix": "S24自动聚合GKD",
+  "min_size_bytes": 50000,
+  "sources": [
+    {
+      "id": "lin_arm",
+      "label": "Lin-arm",
+      "urls": [
+        "https://raw.githubusercontent.com/Lin-arm/GKD_subscription/main/dist/gkd.json5",
+        "https://fastly.jsdelivr.net/gh/Lin-arm/GKD_subscription@main/dist/gkd.json5",
+        "https://gkd-subscription-667.pages.dev/gkd.json5"
+      ]
+    },
+    {
+      "id": "aoguai",
+      "label": "奥怪",
+      "urls": [
+        "https://raw.githubusercontent.com/aoguai/subscription/custom/dist/aoguai_gkd.json5",
+        "https://fastly.jsdelivr.net/gh/aoguai/subscription@custom/dist/aoguai_gkd.json5"
+      ]
+    },
+    {
+      "id": "ganlinte",
+      "label": "甘霖",
+      "urls": [
+        "https://raw.githubusercontent.com/ganlinte/GKD-subscription/main/dist/ganlin_gkd.json5",
+        "https://registry.npmmirror.com/@ganlinte/gkd-subscription/latest/files/dist/ganlin_gkd.json5"
+      ]
+    }
+  ]
+}

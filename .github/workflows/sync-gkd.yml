@@ -1,0 +1,44 @@
+name: Auto Sync GKD Subscriptions
+
+on:
+  schedule:
+    # 每天北京时间 04:00 (UTC 20:00) 自动巡检并更新（紧跟 Lin-arm 02:30 每日构建）
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-gkd:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run ordered failover sync
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python3 scripts/sync_gkd.py
+
+      - name: Commit and push updated subscription
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          if git diff --cached --quiet; then
+            echo "No subscription changes to commit."
+          else
+            VER=$(grep -oE 'version:[0-9]+' dist/gkd.version.json5 | cut -d: -f2)
+            git commit -m "chore(gkd): auto sync subscription v${VER}"
+            git push
+          fi
+
+      - name: Purge jsDelivr China CDN cache immediately
+        run: |
+          curl -fsSL "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/dist/gkd.json5" || true
+          curl -fsSL "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/dist/gkd.version.json5" || true
