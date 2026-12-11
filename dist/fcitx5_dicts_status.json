@@ -1,0 +1,42 @@
+{
+  "updated_at": "2026-12-11 16:34:37 CST",
+  "release_tag": "fcitx5-dicts-latest",
+  "dicts": {
+    "zhwiki": {
+      "label": "维基百科词库 (zhwiki)",
+      "repo": "felixonmars/fcitx5-pinyin-zhwiki",
+      "tag": "0.3.1",
+      "asset_name": "zhwiki-20261018.dict",
+      "filename": "zhwiki.dict",
+      "size_bytes": 35865725,
+      "size_mb": 34.2,
+      "sha256": "8213ca17acaffe3a3506cdfd1f26181104920047a7f80ef7045b1a961d352959",
+      "mirror_url": "https://xget.xi-xu.me/gh/Luoyoooo/my-gkd-hub/releases/download/fcitx5-dicts-latest/zhwiki.dict",
+      "github_url": "https://github.com/Luoyoooo/my-gkd-hub/releases/download/fcitx5-dicts-latest/zhwiki.dict"
+    },
+    "web_slang": {
+      "label": "网络流行语 (web-slang)",
+      "repo": "felixonmars/fcitx5-pinyin-zhwiki",
+      "tag": "0.3.1",
+      "asset_name": "web-slang-20261018.dict",
+      "filename": "web-slang.dict",
+      "size_bytes": 9516,
+      "size_mb": 0.01,
+      "sha256": "d2b7b8a01b146e4745c63e31ca43ddc98e42477559d88982ab0ada5ea84d1b14",
+      "mirror_url": "https://xget.xi-xu.me/gh/Luoyoooo/my-gkd-hub/releases/download/fcitx5-dicts-latest/web-slang.dict",
+      "github_url": "https://github.com/Luoyoooo/my-gkd-hub/releases/download/fcitx5-dicts-latest/web-slang.dict"
+    },
+    "moegirl": {
+      "label": "萌娘百科热梗 (moegirl)",
+      "repo": "outloudvi/mw2fcitx",
+      "tag": "20261024",
+      "asset_name": "moegirl.dict",
+      "filename": "moegirl.dict",
+      "size_bytes": 2805434,
+      "size_mb": 2.68,
+      "sha256": "7aa49ebda9e6ce37d934bb47d33397ee358db5a1f8c0d141c13ad76526699abb",
+      "mirror_url": "https://xget.xi-xu.me/gh/Luoyoooo/my-gkd-hub/releases/download/fcitx5-dicts-latest/moegirl.dict",
+      "github_url": "https://github.com/Luoyoooo/my-gkd-hub/releases/download/fcitx5-dicts-latest/moegirl.dict"
+    }
+  }
+}
