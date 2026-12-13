@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 16:34:37 CST",
+  "updated_at": "2026-12-13 16:48:11 CST",
   "release_tag": "fcitx5-dicts-latest",
   "dicts": {
     "zhwiki": {
@@ -29,12 +29,12 @@
     "moegirl": {
       "label": "萌娘百科热梗 (moegirl)",
       "repo": "outloudvi/mw2fcitx",
-      "tag": "20261024",
+      "tag": "20261211",
       "asset_name": "moegirl.dict",
       "filename": "moegirl.dict",
-      "size_bytes": 2805434,
-      "size_mb": 2.68,
-      "sha256": "7aa49ebda9e6ce37d934bb47d33397ee358db5a1f8c0d141c13ad76526699abb",
+      "size_bytes": 2822721,
+      "size_mb": 2.69,
+      "sha256": "69e875671af2e5e7fab6d0ba6f7c42f18f8f8c94051a680519ebe09889336afc",
       "mirror_url": "https://xget.xi-xu.me/gh/Luoyoooo/my-gkd-hub/releases/download/fcitx5-dicts-latest/moegirl.dict",
       "github_url": "https://github.com/Luoyoooo/my-gkd-hub/releases/download/fcitx5-dicts-latest/moegirl.dict"
     }
