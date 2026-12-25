@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-25 07:54:17 CST",
+  "updated_at": "2026-12-26 07:41:38 CST",
   "active_source_id": "lin_arm",
   "active_source_label": "Lin-arm",
   "active_url": "https://raw.githubusercontent.com/Lin-arm/GKD_subscription/main/dist/gkd.json5",
-  "upstream_version": 670,
+  "upstream_version": 671,
   "published_id": 667001,
-  "published_version": 1010,
-  "size_kb": 1406.4,
-  "body_sha256": "c00f587be750fed2d13b2162248f82ee75a259d7a677104f9c944e69c1bd4f32",
+  "published_version": 1011,
+  "size_kb": 1406.8,
+  "body_sha256": "c2b0565ee0eac458d65ff5509828bcd017d54e7db32089df45da888ac1db9d9a",
   "is_failover": false,
   "failed_attempts": []
 }
